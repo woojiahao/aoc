@@ -66,21 +66,21 @@ defmodule Utils.General do
     |> Enum.product()
   end
 
-  @spec map_max(list(any()), (any() -> number())) :: number()
+  @spec map_max(list(any()) | Range.t(), (any() -> number())) :: number()
   def map_max(lst, map_fn) do
     lst
     |> Enum.map(&map_fn.(&1))
     |> Enum.max()
   end
 
-  @spec map_min(list(any()), (any() -> number())) :: number()
+  @spec map_min(list(any()) | Range.t(), (any() -> number())) :: number()
   def map_min(lst, map_fn) do
     lst
     |> Enum.map(&map_fn.(&1))
     |> Enum.min()
   end
 
-  @spec map_min_max(list(any()), (any() -> number())) :: {number(), number()}
+  @spec map_min_max(list(any()) | Range.t(), (any() -> number())) :: {number(), number()}
   def map_min_max(lst, map_fn) do
     lst
     |> Enum.map(&map_fn.(&1))
