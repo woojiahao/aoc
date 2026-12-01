@@ -8,23 +8,22 @@ defmodule AOC.Y2026.Day1 do
     data
     |> String.split("\n")
     |> Enum.map(&String.to_integer/1)
+    |> Enum.frequencies()
+    |> Enum.sort_by(&elem(&1, 1))
+    |> Enum.map(&elem(&1, 0))
   end
 
   @impl true
   def part_one(data, _opts) do
     data
-    |> Enum.frequencies()
-    |> Enum.sort_by(&elem(&1, 1), :desc)
-    |> Enum.take(3)
-    |> Enum.product_by(&elem(&1, 0))
+    |> Enum.take(-3)
+    |> Enum.product()
   end
 
   @impl true
   def part_two(data, _opts) do
     data
-    |> Enum.frequencies()
-    |> Enum.sort_by(&elem(&1, 1))
     |> Enum.take(3)
-    |> Enum.product_by(&elem(&1, 0))
+    |> Enum.product()
   end
 end
