@@ -35,11 +35,8 @@ defmodule AOC.Y2026.Day2 do
   defp greedy_travel(available, current) do
     # always take the most if possible
     {waypoint, count} =
-      Enum.sort_by(
-        available,
-        fn {w, _} -> {distance(current, w), w} end,
-        :desc
-      )
+      available
+      |> Enum.sort_by(&distance(current, elem(&1, 0)), :desc)
       |> hd()
 
     updated_available = Map.delete(available, waypoint)
