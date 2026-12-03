@@ -3,15 +3,6 @@ defmodule AOC.Y2026.Day2 do
 
   use AOC.Solution, year: 2026, day: 2
 
-  @fixed %{
-    "r" => 0,
-    "o" => 1,
-    "y" => 2,
-    "g" => 3,
-    "b" => 4,
-    "v" => 5
-  }
-
   @impl true
   def load_data(data, _opts) do
     data
@@ -32,40 +23,37 @@ defmodule AOC.Y2026.Day2 do
     |> greedy_travel()
   end
 
-  defp travel(waypoints), do: travel(waypoints, "r")
-
+  defp travel(waypoints, current \\ "r")
   defp travel([], _), do: 0
 
   defp travel([waypoint | rest], current),
     do: travel(rest, waypoint) + distance(current, waypoint)
 
-  defp greedy_travel(available), do: greedy_travel(available, "r")
+  defp greedy_travel(available, current \\ "r")
+  defp greedy_travel(available, _) when map_size(available) == 0, do: 0
 
   defp greedy_travel(available, current) do
     # always take the most if possible
-    {dist, waypoint} =
-      Enum.map(available, fn
-        {w, 0} -> {-1, w}
-        {w, _} -> {distance(current, w), w}
-      end)
-      |> Enum.sort(:desc)
+    {waypoint, count} =
+      Enum.sort_by(
+        available,
+        fn {w, _} -> {distance(current, w), w} end,
+        :desc
+      )
       |> hd()
 
-    if dist == -1 do
-      0
-    else
-      greedy_travel(Map.update(available, waypoint, 0, fn v -> v - 1 end), waypoint) + dist
-    end
+    updated_available = Map.delete(available, waypoint)
+
+    greedy_travel(updated_available, waypoint) + 6 * (count - 1) + distance(current, waypoint)
   end
 
-  defp distance(current, waypoint) do
-    current_pos = @fixed[current]
-    waypoint_pos = @fixed[waypoint]
+  defp distance(current, current), do: 6
+  defp distance(current, waypoint), do: Math.mod(pos(waypoint) - pos(current), 6)
 
-    if current_pos >= waypoint_pos do
-      6 - current_pos + waypoint_pos
-    else
-      waypoint_pos - current_pos
-    end
-  end
+  defp pos("r"), do: 0
+  defp pos("o"), do: 1
+  defp pos("y"), do: 2
+  defp pos("g"), do: 3
+  defp pos("b"), do: 4
+  defp pos("v"), do: 5
 end
